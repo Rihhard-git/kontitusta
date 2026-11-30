@@ -1,0 +1,32 @@
+services:
+  backend:
+    image: express-app-dev
+    pull_policy: build
+    build:
+      context: ./express-app
+      target: development
+    volumes:
+      - ./express-app:/usr/src/app
+    ports:
+      - 3000:3000
+    container_name: express-app-dev
+
+  database:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${PG_USER} -d $${PG_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+      - 5432:5432
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: PGUSER
+      POSTGRES_PASSWORD: PGPASSWORD
+      POSTGRES_DB: PGDATABASE
+
+    volumes:
+      - ./db_data:/var/lib/postgresql
