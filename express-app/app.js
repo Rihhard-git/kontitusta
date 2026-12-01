@@ -2,15 +2,15 @@ import express from 'express'
 
 const app = express()
 
-app.get('/', (req, res) => {
+app.get('/', (_req, res) => {
   res.json({ status: 'ok' })
 })
 
-app.get('/ping', (req, res) => {
+app.get('/ping', (_req, res) => {
   res.json('ping pong working')
 })
 
-app.get('/unauthorized', (req, res) => {
+app.get('/unauthorized', (_req, res) => {
   res.status(401).json({ error: 'unauthorized' })
 })
 
