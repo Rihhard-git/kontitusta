@@ -13,6 +13,7 @@ WORKDIR /usr/src/app
 COPY package*.json ./
 RUN npm ci --omit=dev
 RUN apk add --no-cache dumb-init
+RUN apk update && apk upgrade --no-cache libcrypto3 libssl3
 COPY --chown=node:node . .
 USER node
 ENV NODE_ENV=production
