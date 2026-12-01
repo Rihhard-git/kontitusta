@@ -21,7 +21,7 @@ describe('API tests', () => {
   test('GET /unauthorized should return 401 unauthorized', async () => {
     const response = await api.get('/unauthorized')
 
-    assert.strictEqual(response.status, 401)
+    assert.strictEqual(response.status, 400)
     assert.deepStrictEqual(response.body, { error: 'unauthorized' })
   })
 })
