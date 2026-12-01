@@ -24,7 +24,7 @@ export default [
       'object-curly-spacing': ['error', 'always'],
       'arrow-spacing': ['error', { before: true, after: true }],
       'no-console': 'off',
-      'no-underscore-dangle': 'allowFunctionParams',
+      'no-underscore-dangle': ['error', { allow: ['_id'] }],
     },
   },
   {

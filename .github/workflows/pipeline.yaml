@@ -39,6 +39,7 @@ jobs:
 
       - name: Run tests inside the container
         run: |
-          docker run --rm ${{ secrets.DOCKER_USERNAME }}/express-app-dev:${{ github.sha }} npm run lint && npm test
+          docker run --rm ${{ secrets.DOCKER_USERNAME }}/express-app-dev:${{ github.sha }} npm run lint
+          docker run --rm ${{ secrets.DOCKER_USERNAME }}/express-app-dev:${{ github.sha }} npm run test
 
   
