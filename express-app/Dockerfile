@@ -1,4 +1,4 @@
-FROM node:24-alpine AS development
+FROM node:24-alpine:3.24 AS development
 WORKDIR /usr/src/app
 COPY package*.json ./
 RUN npm ci
@@ -8,7 +8,7 @@ CMD ["npm", "run", "dev", "--", "--host"]
 
 #----------------------------------------#
 
-FROM node:24-alpine AS production
+FROM node:24-alpine:3.24 AS production
 WORKDIR /usr/src/app
 COPY package*.json ./
 RUN npm ci --omit=dev
